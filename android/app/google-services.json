@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "368900144639",
+    "project_id": "dapur-kos",
+    "storage_bucket": "dapur-kos.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:368900144639:android:1e310a0c98799022d8fbca",
+        "android_client_info": {
+          "package_name": "com.example.dapur_kos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVqmKV1e9w14iNW-Do_L0bLz913cH0HbA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
