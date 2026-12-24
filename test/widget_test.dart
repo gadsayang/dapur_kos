@@ -2,13 +2,32 @@ import 'package:dapur_kos/main.dart';
 import 'package:dapur_kos/models/recipe_model.dart';
 import 'package:dapur_kos/pages/detail_page.dart';
 import 'package:dapur_kos/pages/home_page.dart';
+import 'package:dapur_kos/services/meal_api_service.dart';
+import 'package:dapur_kos/services/translation_service.dart';
 import 'package:dapur_kos/state/auth_provider.dart';
 import 'package:dapur_kos/state/recipe_provider.dart';
 import 'package:dapur_kos/widgets/recipe_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'helpers/fake_services.dart';
+
+RecipeProvider _createTestRecipeProvider() {
+  return RecipeProvider(
+    apiService: MealApiService(
+      client: MockClient((_) async => http.Response('{"meals": []}', 200)),
+    ),
+    storage: InMemoryLocalStorage(),
+    translationService: TranslationService.withBackend(
+      FailingTranslatorBackend(modelsAvailable: false),
+    ),
+    enableConnectivityListener: false,
+  );
+}
 
 void main() {
   setUp(() {
@@ -18,7 +37,9 @@ void main() {
   testWidgets('1. LoginPage validates empty fields and logs into HomePage', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const DapurKosApp());
+    await tester.pumpWidget(
+      DapurKosApp(recipeProviderOverride: _createTestRecipeProvider()),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('DapurKos'), findsOneWidget);
@@ -50,7 +71,7 @@ void main() {
         providers: [
           ChangeNotifierProvider(create: (_) => AuthProvider()),
           ChangeNotifierProvider(
-            create: (_) => RecipeProvider(enableConnectivityListener: false),
+            create: (_) => _createTestRecipeProvider(),
           ),
         ],
         child: const MaterialApp(home: HomePage()),
@@ -122,7 +143,7 @@ void main() {
         providers: [
           ChangeNotifierProvider(create: (_) => AuthProvider()),
           ChangeNotifierProvider(
-            create: (_) => RecipeProvider(enableConnectivityListener: false),
+            create: (_) => _createTestRecipeProvider(),
           ),
         ],
         child: MaterialApp(home: DetailPage(recipe: recipe)),

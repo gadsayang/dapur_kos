@@ -10,6 +10,9 @@ class InMemoryLocalStorage extends LocalStorageService {
   List<String> _history = [];
   final List<Recipe> _favs = [];
   final List<RecipeNote> _notes = [];
+  final Map<String, List<Recipe>> _searchCache = {};
+  final Map<String, Recipe> _translatedRecipes = {};
+  final Map<String, String> _translatedTitles = {};
 
   @override
   Future<ThemeMode> getThemeMode() async => _theme;
@@ -75,6 +78,57 @@ class InMemoryLocalStorage extends LocalStorageService {
   @override
   Future<int> getPendingSyncCount() async =>
       _favs.length + _notes.where((n) => n.syncStatus == 'pending').length;
+
+  @override
+  Future<List<Recipe>> getPendingFavorites() async => List.from(_favs);
+
+  @override
+  Future<List<RecipeNote>> getPendingNotes() async =>
+      _notes.where((n) => n.syncStatus == 'pending').toList();
+
+  @override
+  Future<void> markFavoriteSynced(String recipeId) async {}
+
+  @override
+  Future<void> markNoteSynced(String noteId) async {}
+
+  @override
+  Future<void> saveSearchCache(
+    String cacheKey,
+    String query,
+    List<Recipe> recipes,
+  ) async {
+    _searchCache[cacheKey] = List.from(recipes);
+  }
+
+  @override
+  Future<List<Recipe>> getSearchCache(String cacheKey) async =>
+      List.from(_searchCache[cacheKey] ?? const []);
+
+  @override
+  Future<List<Recipe>> getLatestSearchCache() async =>
+      _searchCache.isNotEmpty ? List.from(_searchCache.values.last) : const [];
+
+  @override
+  Future<Recipe?> getTranslatedRecipe(String recipeId) async =>
+      _translatedRecipes[recipeId];
+
+  @override
+  Future<void> saveTranslatedRecipe(String recipeId, Recipe recipe) async {
+    _translatedRecipes[recipeId] = recipe;
+  }
+
+  @override
+  Future<Map<String, String>> getAllTranslatedTitles() async =>
+      Map.from(_translatedTitles);
+
+  @override
+  Future<void> saveTranslatedTitle(
+    String recipeId,
+    String translatedName,
+  ) async {
+    _translatedTitles[recipeId] = translatedName;
+  }
 }
 
 /// Fake backend terjemahan untuk pengujian sukses tanpa unduh model ML Kit.

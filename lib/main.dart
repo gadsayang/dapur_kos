@@ -25,15 +25,25 @@ Future<void> main() async {
 
 class DapurKosApp extends StatelessWidget {
   final Widget? homeOverride;
+  final RecipeProvider? recipeProviderOverride;
 
-  const DapurKosApp({super.key, this.homeOverride});
+  const DapurKosApp({
+    super.key,
+    this.homeOverride,
+    this.recipeProviderOverride,
+  });
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
-        ChangeNotifierProvider(create: (_) => RecipeProvider()..initialize()),
+        if (recipeProviderOverride != null)
+          ChangeNotifierProvider<RecipeProvider>.value(
+            value: recipeProviderOverride!,
+          )
+        else
+          ChangeNotifierProvider(create: (_) => RecipeProvider()..initialize()),
       ],
       child: Selector<RecipeProvider, ThemeMode>(
         selector: (_, provider) => provider.themeMode,
