@@ -52,3 +52,4 @@ android/key.properties
 *.p12
 .env
 *.pptx
+*.docx
