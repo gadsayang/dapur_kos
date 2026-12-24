@@ -1,22 +1,56 @@
+import 'package:firebase_core/firebase_core.dart' hide FirebaseService;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../models/recipe_model.dart';
+import '../services/firebase_service.dart';
+import '../state/auth_provider.dart';
 import '../state/recipe_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/recipe_card.dart';
+import '../widgets/state_placeholder.dart';
 import 'detail_page.dart';
 
-class FavoritePage extends StatelessWidget {
+class FavoritePage extends StatefulWidget {
   final VoidCallback? onExploreTap;
 
   const FavoritePage({super.key, this.onExploreTap});
 
   @override
+  State<FavoritePage> createState() => _FavoritePageState();
+}
+
+class _FavoritePageState extends State<FavoritePage> {
+  final TextEditingController _searchController = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  List<Recipe> _filter(List<Recipe> items) {
+    final q = _query.trim().toLowerCase();
+    if (q.isEmpty) return items;
+    return items
+        .where(
+          (r) =>
+              r.name.toLowerCase().contains(q) ||
+              r.category.toLowerCase().contains(q),
+        )
+        .toList();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final auth = context.watch<AuthProvider>();
     final recipeProvider = context.watch<RecipeProvider>();
-    final favorites = recipeProvider.favoriteRecipes;
+    final canUseStream =
+        Firebase.apps.isNotEmpty && auth.uid != null && !recipeProvider.isOffline;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -24,10 +58,10 @@ class FavoritePage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              const Column(
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     'Koleksi Saya',
                     style: TextStyle(
                       fontSize: 13.5,
@@ -35,30 +69,30 @@ class FavoritePage extends StatelessWidget {
                       color: AppColors.primary,
                     ),
                   ),
-                  SizedBox(height: 3),
+                  const SizedBox(height: 3),
                   Text(
                     'Resep Favorit',
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.textPrimary,
-                      letterSpacing: -0.4,
+                      color: AppColors.textPrimaryOf(context),
+                      letterSpacing: -0.3,
                     ),
                   ),
                 ],
               ),
-              if (favorites.isNotEmpty)
+              if (recipeProvider.favoriteRecipes.isNotEmpty)
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryLight,
+                    color: AppColors.primaryLightOf(context),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Text(
-                    '${favorites.length} tersimpan',
+                    '${recipeProvider.favoriteRecipes.length} tersimpan',
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -68,97 +102,98 @@ class FavoritePage extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _searchController,
+            onChanged: (v) => setState(() => _query = v),
+            decoration: InputDecoration(
+              hintText: 'Cari di favorit...',
+              prefixIcon: Icon(
+                Icons.search_rounded,
+                color: AppColors.textSecondaryOf(context),
+              ),
+              suffixIcon: _query.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.close_rounded, size: 20),
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _query = '');
+                      },
+                    )
+                  : null,
+            ),
+          ),
+          const SizedBox(height: 14),
           Expanded(
-            child: favorites.isEmpty
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 32),
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 32,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.surface,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppColors.borderSubtle),
-                          boxShadow: AppTheme.softShadow,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            CircleAvatar(
-                              radius: 36,
-                              backgroundColor: AppColors.primaryLight,
-                              child: const Icon(
-                                Icons.favorite_border_rounded,
-                                size: 34,
-                                color: AppColors.primary,
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            const Text(
-                              'Belum Ada Resep Favorit',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 17.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.textPrimary,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              'Tekan ikon hati pada resep yang kamu suka agar gampang ditemukan lagi saat lapar.',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                color: AppColors.textSecondary,
-                                height: 1.45,
-                              ),
-                            ),
-                            if (onExploreTap != null) ...[
-                              const SizedBox(height: 20),
-                              ElevatedButton.icon(
-                                onPressed: onExploreTap,
-                                icon: const Icon(
-                                  Icons.menu_book_rounded,
-                                  size: 18,
-                                ),
-                                label: const Text('Jelajahi Katalog Resep'),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.only(bottom: 24),
-                    itemCount: favorites.length,
-                    itemBuilder: (context, index) {
-                      final recipe = favorites[index];
-                      return RecipeCard(
-                        recipe: recipe,
-                        isFavorite: true,
-                        compact: recipeProvider.compactCardMode,
-                        onFavoriteTap: () =>
-                            recipeProvider.toggleFavorite(recipe.id),
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => DetailPage(recipe: recipe),
-                            ),
-                          );
-                        },
-                      );
+            child: canUseStream
+                ? StreamBuilder<List<Recipe>>(
+                    stream: FirebaseService().favoritesStream(auth.uid!),
+                    initialData: recipeProvider.favoriteRecipes,
+                    builder: (context, snapshot) {
+                      final items =
+                          snapshot.data ?? recipeProvider.favoriteRecipes;
+                      return _buildList(context, _filter(items), recipeProvider);
                     },
+                  )
+                : _buildList(
+                    context,
+                    _filter(recipeProvider.favoriteRecipes),
+                    recipeProvider,
                   ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildList(
+    BuildContext context,
+    List<Recipe> favorites,
+    RecipeProvider recipeProvider,
+  ) {
+    if (favorites.isEmpty) {
+      return SingleChildScrollView(
+        child: StatePlaceholder(
+          icon: Icons.favorite_border_rounded,
+          title: _query.isNotEmpty
+              ? 'Favorit Tidak Ditemukan'
+              : 'Belum Ada Resep Favorit',
+          message: _query.isNotEmpty
+              ? 'Tidak ada resep favorit yang cocok dengan "$_query".'
+              : 'Tekan ikon hati pada resep yang kamu suka agar gampang ditemukan lagi saat lapar.',
+          actionLabel: _query.isEmpty && widget.onExploreTap != null
+              ? 'Jelajahi Resep'
+              : null,
+          onAction: _query.isEmpty ? widget.onExploreTap : null,
+        ),
+      );
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.only(bottom: 24),
+      itemCount: favorites.length,
+      itemBuilder: (context, index) {
+        final recipe = favorites[index];
+        return RecipeCard(
+          recipe: recipe,
+          displayTitle: recipeProvider.displayTitleFor(recipe),
+          heroTagPrefix: 'fav',
+          isFavorite: true,
+          compact: recipeProvider.compactCardMode,
+          onFavoriteTap: () => recipeProvider.toggleFavorite(recipe),
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => DetailPage(
+                  recipe: recipe,
+                  heroTag: 'recipe_fav_${recipe.id}',
+                ),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }
