@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart' hide FirebaseService;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../core/id_labels.dart';
 import '../models/recipe_model.dart';
 import '../services/firebase_service.dart';
 import '../state/auth_provider.dart';
@@ -30,16 +31,20 @@ class _FavoritePageState extends State<FavoritePage> {
     super.dispose();
   }
 
-  List<Recipe> _filter(List<Recipe> items) {
+  List<Recipe> _filter(List<Recipe> items, RecipeProvider recipeProvider) {
     final q = _query.trim().toLowerCase();
     if (q.isEmpty) return items;
-    return items
-        .where(
-          (r) =>
-              r.name.toLowerCase().contains(q) ||
-              r.category.toLowerCase().contains(q),
-        )
-        .toList();
+    return items.where((r) {
+      final translatedTitle = recipeProvider.displayTitleFor(r).toLowerCase();
+      final categoryId = IdLabels.category(r.category).toLowerCase();
+      final areaId = IdLabels.area(r.area).toLowerCase();
+      return r.name.toLowerCase().contains(q) ||
+          translatedTitle.contains(q) ||
+          r.category.toLowerCase().contains(q) ||
+          categoryId.contains(q) ||
+          r.area.toLowerCase().contains(q) ||
+          areaId.contains(q);
+    }).toList();
   }
 
   @override
@@ -132,12 +137,16 @@ class _FavoritePageState extends State<FavoritePage> {
                     builder: (context, snapshot) {
                       final items =
                           snapshot.data ?? recipeProvider.favoriteRecipes;
-                      return _buildList(context, _filter(items), recipeProvider);
+                      return _buildList(
+                        context,
+                        _filter(items, recipeProvider),
+                        recipeProvider,
+                      );
                     },
                   )
                 : _buildList(
                     context,
-                    _filter(recipeProvider.favoriteRecipes),
+                    _filter(recipeProvider.favoriteRecipes, recipeProvider),
                     recipeProvider,
                   ),
           ),
