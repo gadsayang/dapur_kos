@@ -31,6 +31,15 @@ Aplikasi katalog resep hemat dan praktis untuk mahasiswa kos berbasis Flutter, P
    flutter analyze
    flutter test
    ```
+6. Bangun rilis Android (APK & AAB) setelah `android/key.properties` terkonfigurasi lokal:
+   ```bash
+   flutter build apk --release
+   flutter build appbundle --release
+   ```
+7. Deploy Security Rules Firestore:
+   ```bash
+   firebase deploy --only firestore:rules
+   ```
 
 ## Daftar Endpoint API
 - **TheMealDB** (`https://www.themealdb.com/api/json/v1/1`):
