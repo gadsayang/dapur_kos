@@ -1,0 +1,91 @@
+[
+  {
+    "id": "kos_01",
+    "name": "Nasi Goreng Telur",
+    "category": "Hemat",
+    "area": "Indonesian",
+    "waktuMenit": 15,
+    "instructions": "Panaskan minyak goreng di wajan atau teflon dengan api sedang.\nTumis bawang putih cincang dan cabai rawit hingga harum.\nGeser bumbu ke pinggir, masukkan telur lalu orak-arik sampai matang.\nMasukkan nasi putih, kecap manis, dan garam lalu aduk rata.\nMasak selama 3 menit sambil terus diaduk hingga nasi hangat dan bumbu meresap.",
+    "thumbnail": "assets/images/resep/01.jpg",
+    "youtubeUrl": "",
+    "ingredients": [
+      {"name": "nasi putih dingin", "measure": "1 piring", "harga": 3500},
+      {"name": "telur ayam", "measure": "1 butir", "harga": 2500},
+      {"name": "bawang putih", "measure": "2 siung", "harga": 500},
+      {"name": "kecap manis", "measure": "1 sdm", "harga": 500},
+      {"name": "minyak goreng", "measure": "1 sdm", "harga": 500},
+      {"name": "garam dan cabai rawit", "measure": "secukupnya", "harga": 500}
+    ]
+  },
+  {
+    "id": "kos_02",
+    "name": "Mi Instan Telur Sayur",
+    "category": "Hemat",
+    "area": "Indonesian",
+    "waktuMenit": 10,
+    "instructions": "Rebus air di panci listrik atau panci biasa hingga mendidih.\nMasukkan mi instan dan irisan sawi hijau, masak sekitar 2 menit.\nPecahkan telur ke dalam kuah, tutup sebentar hingga telur setengah matang.\nTuang bumbu mi instan ke mangkuk saji, lalu tuangkan mi dan kuahnya.\nAduk perlahan dan sajikan selagi hangat.",
+    "thumbnail": "assets/images/resep/02.jpg",
+    "youtubeUrl": "",
+    "ingredients": [
+      {"name": "mi instan kuah", "measure": "1 bungkus", "harga": 3000},
+      {"name": "telur ayam", "measure": "1 butir", "harga": 2500},
+      {"name": "sawi hijau potong", "measure": "1 genggam", "harga": 1000},
+      {"name": "air bersih", "measure": "2 gelas", "harga": 0},
+      {"name": "cabai rawit iris", "measure": "secukupnya", "harga": 500}
+    ]
+  },
+  {
+    "id": "kos_03",
+    "name": "Tumis Kangkung",
+    "category": "Hemat",
+    "area": "Indonesian",
+    "waktuMenit": 10,
+    "instructions": "Cuci bersih kangkung dan petik bagian daun serta batang mudanya.\nPanaskan minyak goreng, tumis bawang putih dan cabai merah hingga layu dan wangi.\nMasukkan kangkung bersama sedikit air agar cepat matang.\nTambahkan saus tiram dan garam, aduk cepat dengan api besar selama 2 menit.\nAngkat segera saat kangkung layu namun tetap hijau segar.",
+    "thumbnail": "assets/images/resep/05.jpg",
+    "youtubeUrl": "",
+    "ingredients": [
+      {"name": "kangkung segar", "measure": "1 ikat", "harga": 3000},
+      {"name": "bawang putih iris", "measure": "2 siung", "harga": 500},
+      {"name": "cabai merah iris", "measure": "2 buah", "harga": 1000},
+      {"name": "saus tiram", "measure": "1 sdm", "harga": 1000},
+      {"name": "minyak goreng", "measure": "1 sdm", "harga": 500},
+      {"name": "garam dan air", "measure": "secukupnya", "harga": 0}
+    ]
+  },
+  {
+    "id": "kos_04",
+    "name": "Orak-Arik Tempe",
+    "category": "Hemat",
+    "area": "Indonesian",
+    "waktuMenit": 15,
+    "instructions": "Potong tempe dadu kecil lalu goreng setengah kering dengan sedikit minyak.\nTumis bawang putih dan bawang merah iris hingga harum.\nMasukkan telur kocok, buat orak-arik hingga berbutir.\nMasukkan tempe goreng, kecap manis, garam, dan lada lalu aduk rata.\nMasak 2 menit hingga bumbu meresap lalu angkat.",
+    "thumbnail": "assets/images/resep/03.jpg",
+    "youtubeUrl": "",
+    "ingredients": [
+      {"name": "tempe potong dadu", "measure": "1/2 papan", "harga": 2500},
+      {"name": "telur ayam", "measure": "1 butir", "harga": 2500},
+      {"name": "bawang putih", "measure": "2 siung", "harga": 500},
+      {"name": "kecap manis", "measure": "1 sdm", "harga": 500},
+      {"name": "minyak goreng", "measure": "2 sdm", "harga": 1000},
+      {"name": "garam dan lada", "measure": "secukupnya", "harga": 500}
+    ]
+  },
+  {
+    "id": "kos_05",
+    "name": "Telur Balado",
+    "category": "Hemat",
+    "area": "Indonesian",
+    "waktuMenit": 20,
+    "instructions": "Rebus telur hingga matang sempurna, kupas kulitnya lalu goreng sebentar hingga berkulit.\nHaluskan atau cincang halus cabai merah, bawang merah, dan bawang putih.\nTumis bumbu halus dengan minyak goreng hingga harum dan matang.\nTambahkan sedikit air, garam, dan gula pasir lalu aduk rata.\nMasukkan telur goreng, aduk hingga bumbu balado melapisi telur.",
+    "thumbnail": "assets/images/resep/04.jpg",
+    "youtubeUrl": "",
+    "ingredients": [
+      {"name": "telur ayam rebus", "measure": "3 butir", "harga": 7500},
+      {"name": "cabai merah keriting", "measure": "5 buah", "harga": 2000},
+      {"name": "bawang merah", "measure": "3 siung", "harga": 1000},
+      {"name": "bawang putih", "measure": "2 siung", "harga": 500},
+      {"name": "minyak goreng", "measure": "2 sdm", "harga": 1000},
+      {"name": "garam dan gula pasir", "measure": "secukupnya", "harga": 500}
+    ]
+  }
+]
