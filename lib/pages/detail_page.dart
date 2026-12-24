@@ -41,13 +41,28 @@ class _DetailPageState extends State<DetailPage> {
     _noteController = TextEditingController(
       text: savedNote?.content ?? widget.recipe.personalNote,
     );
-    _detailFuture = provider.loadRecipeDetail(widget.recipe);
-    _translationFuture = _detailFuture.then((loaded) {
-      if (loaded.isLocalRecipe) {
-        return TranslationResult(recipe: loaded, isTranslated: false);
-      }
-      return provider.translateRecipeWithCache(loaded);
-    });
+    _detailFuture = widget.recipe.isLocalRecipe
+        ? Future.value(
+            savedNote != null
+                ? widget.recipe.copyWith(personalNote: savedNote.content)
+                : widget.recipe,
+          )
+        : provider.loadRecipeDetail(widget.recipe);
+    _translationFuture = widget.recipe.isLocalRecipe
+        ? Future.value(
+            TranslationResult(
+              recipe: savedNote != null
+                  ? widget.recipe.copyWith(personalNote: savedNote.content)
+                  : widget.recipe,
+              isTranslated: false,
+            ),
+          )
+        : _detailFuture.then((loaded) {
+            if (loaded.isLocalRecipe) {
+              return TranslationResult(recipe: loaded, isTranslated: false);
+            }
+            return provider.translateRecipeWithCache(loaded);
+          });
   }
 
   @override

@@ -87,5 +87,90 @@
       {"name": "minyak goreng", "measure": "2 sdm", "harga": 1000},
       {"name": "garam dan gula pasir", "measure": "secukupnya", "harga": 500}
     ]
+  },
+  {
+    "id": "kos_06",
+    "name": "Telur Dadar Daun Bawang",
+    "category": "Hemat",
+    "area": "Indonesian",
+    "waktuMenit": 10,
+    "instructions": "Kocok telur bersama irisan daun bawang, bawang merah, garam, dan lada hingga berbuih.\nPanaskan minyak goreng di teflon dengan api sedang.\nTuang adonan telur dan ratakan ke seluruh permukaan wajan.\nMasak hingga bagian bawah kecokelatan lalu balik perlahan.\nAngkat setelah kedua sisi matang dan sajikan dengan nasi hangat.",
+    "thumbnail": "",
+    "youtubeUrl": "",
+    "ingredients": [
+      {"name": "telur ayam", "measure": "2 butir", "harga": 5000},
+      {"name": "daun bawang iris", "measure": "1 batang", "harga": 500},
+      {"name": "bawang merah iris", "measure": "2 siung", "harga": 500},
+      {"name": "minyak goreng", "measure": "1 sdm", "harga": 500},
+      {"name": "garam dan lada", "measure": "secukupnya", "harga": 0}
+    ]
+  },
+  {
+    "id": "kos_07",
+    "name": "Tahu Kecap Pedas",
+    "category": "Hemat",
+    "area": "Indonesian",
+    "waktuMenit": 15,
+    "instructions": "Potong tahu putih bentuk dadu lalu goreng hingga berkulit dan tiriskan.\nTumis bawang putih, bawang merah, dan cabai rawit iris hingga harum.\nMasukkan sedikit air, kecap manis, saus tiram, dan garam lalu aduk rata.\nMasukkan tahu goreng, masak dengan api kecil hingga kuah menyusut.\nAngkat dan sajikan selagi hangat.",
+    "thumbnail": "",
+    "youtubeUrl": "",
+    "ingredients": [
+      {"name": "tahu putih", "measure": "4 buah", "harga": 4000},
+      {"name": "kecap manis", "measure": "2 sdm", "harga": 1000},
+      {"name": "cabai rawit iris", "measure": "4 buah", "harga": 1000},
+      {"name": "bawang putih", "measure": "2 siung", "harga": 500},
+      {"name": "minyak goreng", "measure": "2 sdm", "harga": 1000}
+    ]
+  },
+  {
+    "id": "kos_08",
+    "name": "Sayur Bening Bayam",
+    "category": "Hemat",
+    "area": "Indonesian",
+    "waktuMenit": 12,
+    "instructions": "Cuci bersih daun bayam dan petik bagian daun mudanya.\nDidihkan air di panci bersama irisan bawang merah dan temu kunci atau bawang putih.\nMasukkan jagung manis pipil jika ada, masak sekitar 3 menit.\nMasukkan bayam, garam, dan sedikit gula pasir lalu aduk sebentar.\nMatikan api segera setelah bayam layu agar nutrisinya terjaga.",
+    "thumbnail": "",
+    "youtubeUrl": "",
+    "ingredients": [
+      {"name": "bayam segar", "measure": "1 ikat", "harga": 3000},
+      {"name": "jagung manis pipil", "measure": "1/2 buah", "harga": 2000},
+      {"name": "bawang merah iris", "measure": "3 siung", "harga": 1000},
+      {"name": "air bersih", "measure": "3 gelas", "harga": 0},
+      {"name": "garam dan gula", "measure": "secukupnya", "harga": 0}
+    ]
+  },
+  {
+    "id": "kos_09",
+    "name": "Sosis Tumis Bawang",
+    "category": "Hemat",
+    "area": "Indonesian",
+    "waktuMenit": 10,
+    "instructions": "Iris serong sosis dan potong tipis bawang bombai serta bawang putih.\nPanaskan margarin atau minyak goreng di wajan.\nTumis bawang putih dan bawang bombai hingga layu dan harum.\nMasukkan sosis, saus sambal, dan kecap manis lalu aduk merata.\nMasak 3 menit hingga bumbu mengental lalu sajikan.",
+    "thumbnail": "",
+    "youtubeUrl": "",
+    "ingredients": [
+      {"name": "sosis siap makan", "measure": "3 buah", "harga": 6000},
+      {"name": "bawang bombai", "measure": "1/4 buah", "harga": 1500},
+      {"name": "bawang putih", "measure": "2 siung", "harga": 500},
+      {"name": "saus sambal dan kecap", "measure": "2 sdm", "harga": 1000},
+      {"name": "minyak goreng", "measure": "1 sdm", "harga": 500}
+    ]
+  },
+  {
+    "id": "kos_10",
+    "name": "Nasi Gila Sederhana",
+    "category": "Hemat",
+    "area": "Indonesian",
+    "waktuMenit": 15,
+    "instructions": "Tumis bawang putih dan cabai rawit dengan sedikit minyak hingga wangi.\nMasukkan orak-arik telur, irisan bakso, dan sosis lalu aduk rata.\nTambahkan irisan kol, saus sambal, kecap manis, dan garam secukupnya.\nMasak dengan api besar selama 3 menit hingga sayuran layu dan bumbu meresap.\nSiram tumisan di atas nasi putih hangat dan siap disantap.",
+    "thumbnail": "",
+    "youtubeUrl": "",
+    "ingredients": [
+      {"name": "nasi putih hangat", "measure": "1 piring", "harga": 3500},
+      {"name": "telur ayam", "measure": "1 butir", "harga": 2500},
+      {"name": "bakso dan sosis", "measure": "3 buah", "harga": 4000},
+      {"name": "kol iris", "measure": "1 genggam", "harga": 1000},
+      {"name": "saus sambal dan kecap", "measure": "2 sdm", "harga": 1000}
+    ]
   }
 ]

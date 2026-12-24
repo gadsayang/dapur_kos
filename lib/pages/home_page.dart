@@ -231,7 +231,18 @@ class _HomeFeedView extends StatelessWidget {
               const RecipeCardShimmer(itemCount: 3),
             ] else ...[
               if (provider.localRecipes.isNotEmpty) ...[
-                const _SectionHeader(title: 'Resep Anak Kos'),
+                _SectionHeader(
+                  title: 'Resep Anak Kos',
+                  onSeeAll: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => RecipeListPage(
+                        title: 'Resep Anak Kos',
+                        initialRecipes: provider.localRecipes,
+                      ),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 10),
                 _HorizontalRecipeList(
                   recipes: provider.localRecipes,

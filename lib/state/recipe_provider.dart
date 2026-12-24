@@ -55,9 +55,10 @@ class RecipeProvider extends ChangeNotifier {
   List<Recipe> _favoriteRecipes = [];
   List<RecipeNote> _notes = [];
 
-  // Lazy title translation cache (recipeId -> Indonesian title)
+  // Lazy title & detail memory cache
   final Map<String, String> _translatedTitles = {};
   final Set<String> _attemptedTitleTranslations = {};
+  final Map<String, Recipe> _detailCache = {};
 
   RecipeProvider({
     MealApiService? apiService,
@@ -513,18 +514,29 @@ class RecipeProvider extends ChangeNotifier {
   Future<Recipe> loadRecipeDetail(Recipe recipe) async {
     final existingNote = getNoteForRecipe(recipe.id);
     if (recipe.hasFullDetails) {
-      return existingNote != null
+      final resolved = existingNote != null
           ? recipe.copyWith(personalNote: existingNote.content)
           : recipe;
+      _detailCache[recipe.id] = resolved;
+      return resolved;
+    }
+
+    final memCached = _detailCache[recipe.id];
+    if (memCached != null && memCached.hasFullDetails) {
+      return existingNote != null
+          ? memCached.copyWith(personalNote: existingNote.content)
+          : memCached;
     }
 
     try {
       final full = await _apiService.lookupMealById(recipe.id);
       if (full != null) {
-        return full.copyWith(
+        final resolved = full.copyWith(
           personalNote: existingNote?.content ?? recipe.personalNote,
           cookTime: recipe.cookTime,
         );
+        _detailCache[recipe.id] = resolved;
+        return resolved;
       }
     } catch (_) {}
     return recipe;
