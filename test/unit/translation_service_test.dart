@@ -1,3 +1,4 @@
+import 'package:dapur_kos/core/id_labels.dart';
 import 'package:dapur_kos/models/recipe_model.dart';
 import 'package:dapur_kos/services/translation_service.dart';
 import 'package:flutter_test/flutter_test.dart';
