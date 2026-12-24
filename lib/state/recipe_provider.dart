@@ -384,27 +384,45 @@ class RecipeProvider extends ChangeNotifier {
     );
 
     try {
+      final hasCategory =
+          category != null && category.isNotEmpty && category != 'Semua';
+      final hasArea = area != null && area.isNotEmpty && area != 'Semua';
+
       List<Recipe> result;
       if (cleanQuery.isNotEmpty) {
         await addSearchHistory(cleanQuery);
-        result = await _apiService.searchMeals(cleanQuery);
-        if (category != null && category.isNotEmpty && category != 'Semua') {
-          result = result
-              .where(
-                (r) => r.category.toLowerCase() == category.toLowerCase(),
-              )
-              .toList();
+        if (hasCategory && category == 'Hemat') {
+          result = const [];
+        } else {
+          result = await _apiService.searchMeals(cleanQuery);
+          if (hasCategory) {
+            result = result
+                .where(
+                  (r) => r.category.toLowerCase() == category.toLowerCase(),
+                )
+                .toList();
+          }
+          if (hasArea) {
+            result = result
+                .where((r) => r.area.toLowerCase() == area.toLowerCase())
+                .toList();
+          }
         }
-        if (area != null && area.isNotEmpty && area != 'Semua') {
-          result = result
-              .where((r) => r.area.toLowerCase() == area.toLowerCase())
-              .toList();
-        }
-      } else if (category != null &&
-          category.isNotEmpty &&
-          category != 'Semua') {
+      } else if (hasCategory && category == 'Hemat') {
+        result = const [];
+      } else if (hasCategory && hasArea) {
+        final pair = await Future.wait([
+          _apiService.filterByCategory(category),
+          _apiService.filterByArea(area),
+        ]);
+        final areaIds = pair[1].map((r) => r.id).toSet();
+        result = pair[0]
+            .where((r) => areaIds.contains(r.id))
+            .map((r) => r.copyWith(area: area))
+            .toList();
+      } else if (hasCategory) {
         result = await _apiService.filterByCategory(category);
-      } else if (area != null && area.isNotEmpty && area != 'Semua') {
+      } else if (hasArea) {
         result = await _apiService.filterByArea(area);
       } else {
         result = await _apiService.searchMeals('');

@@ -86,12 +86,28 @@ class _ExplorePageState extends State<ExplorePage> {
       categories.addAll(['Chicken', 'Beef', 'Seafood', 'Vegetarian', 'Pasta']);
     }
 
-    final areas = [
-      'Semua',
-      ...(provider.areas.isNotEmpty
-          ? provider.areas.take(8)
-          : ['Indonesian', 'Malaysian', 'Japanese', 'Italian', 'American']),
+    const curatedAreas = [
+      'Indonesian',
+      'Malaysian',
+      'Japanese',
+      'Chinese',
+      'Thai',
+      'Vietnamese',
+      'Italian',
+      'Spanish',
+      'Turkish',
+      'British',
+      'Greek',
+      'Mexican',
+      'Algerian',
+      'Moroccan',
     ];
+    final availableAreas = provider.areas.isNotEmpty
+        ? curatedAreas
+            .where((a) => a == 'Indonesian' || provider.areas.contains(a))
+            .toList()
+        : curatedAreas.take(8).toList();
+    final areas = ['Semua', ...availableAreas];
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
