@@ -11,8 +11,8 @@ class Recipe {
   final List<String> ingredients;
   String personalNote;
   final int updatedAt;
-  final String cookTime;
-  final String estimatedCost;
+  final String? cookTime;
+  final String? estimatedCost;
   final List<String> tags;
 
   Recipe({
@@ -26,13 +26,34 @@ class Recipe {
     this.ingredients = const [],
     this.personalNote = '',
     int? updatedAt,
-    this.cookTime = '15 Menit',
-    this.estimatedCost = 'Rp 15.000',
+    this.cookTime,
+    this.estimatedCost,
     this.tags = const [],
   }) : updatedAt = updatedAt ?? DateTime.now().millisecondsSinceEpoch;
 
   bool get hasFullDetails =>
       instructions.trim().isNotEmpty && ingredients.isNotEmpty;
+
+  bool get isLocalRecipe => id.startsWith('kos_');
+
+  bool get hasCookTime => cookTime != null && cookTime!.trim().isNotEmpty;
+
+  bool get hasEstimatedCost =>
+      isLocalRecipe &&
+      estimatedCost != null &&
+      estimatedCost!.trim().isNotEmpty;
+
+  static String formatRupiah(int amount) {
+    final str = amount.toString();
+    final buffer = StringBuffer();
+    for (int i = 0; i < str.length; i++) {
+      if (i > 0 && (str.length - i) % 3 == 0) {
+        buffer.write('.');
+      }
+      buffer.write(str[i]);
+    }
+    return buffer.toString();
+  }
 
   Recipe copyWith({
     String? id,
@@ -86,12 +107,33 @@ class Recipe {
       }
     }
 
+    int totalHarga = 0;
+    bool hasAnyHarga = false;
+
     // Fallback if deserializing from Firestore/local JSON containing `ingredients` list.
     if (parsedIngredients.isEmpty && json['ingredients'] is List) {
       for (final item in json['ingredients'] as List) {
-        final text = item.toString().trim();
-        if (text.isNotEmpty) {
-          parsedIngredients.add(text);
+        if (item is Map) {
+          final name = (item['name'] ?? '').toString().trim();
+          final measure = (item['measure'] ?? '').toString().trim();
+          if (name.isNotEmpty) {
+            parsedIngredients.add(measure.isNotEmpty ? '$measure $name' : name);
+          }
+          if (item.containsKey('harga') && item['harga'] != null) {
+            final rawHarga = item['harga'];
+            final int? parsedHarga = rawHarga is int
+                ? rawHarga
+                : int.tryParse(rawHarga.toString().trim());
+            if (parsedHarga != null && parsedHarga >= 0) {
+              hasAnyHarga = true;
+              totalHarga += parsedHarga;
+            }
+          }
+        } else {
+          final text = item.toString().trim();
+          if (text.isNotEmpty) {
+            parsedIngredients.add(text);
+          }
         }
       }
     }
@@ -125,8 +167,38 @@ class Recipe {
       resolvedUpdatedAt = int.tryParse(rawUpdatedAt);
     }
 
+    String? resolvedCookTime;
+    final rawWaktu = json['waktuMenit'];
+    int? waktuMenit;
+    if (rawWaktu is int) {
+      waktuMenit = rawWaktu;
+    } else if (rawWaktu is String) {
+      waktuMenit = int.tryParse(rawWaktu.trim());
+    }
+    if (waktuMenit != null && waktuMenit > 0) {
+      resolvedCookTime = '$waktuMenit menit';
+    } else {
+      final rawCookTime = json['cookTime']?.toString().trim();
+      if (rawCookTime != null && rawCookTime.isNotEmpty) {
+        resolvedCookTime = rawCookTime;
+      }
+    }
+
+    final rawId = (json['idMeal'] ?? json['id'] ?? '').toString();
+    String? resolvedEstimatedCost;
+    if (rawId.startsWith('kos_')) {
+      if (hasAnyHarga && totalHarga > 0) {
+        resolvedEstimatedCost = 'Rp ${formatRupiah(totalHarga)} / porsi';
+      } else {
+        final rawEstimatedCost = json['estimatedCost']?.toString().trim();
+        if (rawEstimatedCost != null && rawEstimatedCost.isNotEmpty) {
+          resolvedEstimatedCost = rawEstimatedCost;
+        }
+      }
+    }
+
     return Recipe(
-      id: (json['idMeal'] ?? json['id'] ?? '').toString(),
+      id: rawId,
       name: (json['strMeal'] ?? json['name'] ?? 'Resep Tanpa Nama').toString(),
       category: rawCategory.isEmpty ? 'Umum' : rawCategory,
       area: (json['strArea'] ?? json['area'] ?? '').toString().trim(),
@@ -141,8 +213,8 @@ class Recipe {
       ingredients: parsedIngredients,
       personalNote: (json['personalNote'] ?? '').toString(),
       updatedAt: resolvedUpdatedAt,
-      cookTime: (json['cookTime'] ?? '15 Menit').toString(),
-      estimatedCost: (json['estimatedCost'] ?? 'Rp 15.000').toString(),
+      cookTime: resolvedCookTime,
+      estimatedCost: resolvedEstimatedCost,
       tags: parsedTags,
     );
   }
@@ -159,8 +231,8 @@ class Recipe {
       'ingredients': ingredients,
       'personalNote': personalNote,
       'updatedAt': updatedAt,
-      'cookTime': cookTime,
-      'estimatedCost': estimatedCost,
+      if (hasCookTime) 'cookTime': cookTime,
+      if (isLocalRecipe && estimatedCost != null) 'estimatedCost': estimatedCost,
       'tags': tags,
     };
   }
@@ -178,6 +250,8 @@ class Recipe {
       'ingredients': jsonEncode(ingredients),
       'personal_note': personalNote,
       'updated_at': updatedAt,
+      'cook_time': cookTime,
+      'estimated_cost': isLocalRecipe ? estimatedCost : null,
     };
   }
 
@@ -199,8 +273,12 @@ class Recipe {
       }
     }
 
+    final rawId = (map['id'] ?? '').toString();
+    final rawCookTime = map['cook_time']?.toString().trim();
+    final rawEstimatedCost = map['estimated_cost']?.toString().trim();
+
     return Recipe(
-      id: (map['id'] ?? '').toString(),
+      id: rawId,
       name: (map['name'] ?? '').toString(),
       category: (map['category'] ?? 'Umum').toString(),
       area: (map['area'] ?? '').toString(),
@@ -212,6 +290,13 @@ class Recipe {
       updatedAt: map['updated_at'] is int
           ? map['updated_at'] as int
           : int.tryParse((map['updated_at'] ?? '').toString()),
+      cookTime:
+          (rawCookTime != null && rawCookTime.isNotEmpty) ? rawCookTime : null,
+      estimatedCost: (rawId.startsWith('kos_') &&
+              rawEstimatedCost != null &&
+              rawEstimatedCost.isNotEmpty)
+          ? rawEstimatedCost
+          : null,
     );
   }
 }

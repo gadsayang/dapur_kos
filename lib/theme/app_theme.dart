@@ -7,6 +7,8 @@ class AppColors {
   static const Color primaryLight = Color(0xFFFFF0E6);
   static const Color primarySoft = Color(0xFFFFE0CC);
   static const Color secondary = Color(0xFFFF8A3D);
+  static const Color accentYellow = Color(0xFFF5B800);
+  static const Color accentRed = Color(0xFFD32F2F);
 
   // Light palette
   static const Color background = Color(0xFFFAF8F5);
@@ -31,9 +33,9 @@ class AppColors {
   static const Color darkBorderSubtle = Color(0xFF352F2A);
   static const Color darkPrimaryLight = Color(0xFF3D2518);
 
-  static const Color heartRed = Color(0xFFE53935);
+  static const Color heartRed = Color(0xFFD32F2F);
   static const Color successGreen = Color(0xFF2E7D32);
-  static const Color warningAmber = Color(0xFFED6C02);
+  static const Color warningAmber = Color(0xFFF5B800);
 
   static bool isDark(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark;
