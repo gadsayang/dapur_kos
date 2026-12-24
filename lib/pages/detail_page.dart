@@ -188,11 +188,15 @@ class _DetailPageState extends State<DetailPage> {
         builder: (context, snapshot) {
           final baseRecipe = snapshot.data ?? widget.recipe;
           final isLoadingDetail =
+              !widget.recipe.isLocalRecipe &&
               snapshot.connectionState == ConnectionState.waiting &&
               !baseRecipe.hasFullDetails;
 
           return FutureBuilder<TranslationResult>(
             future: _translationFuture,
+            initialData: widget.recipe.isLocalRecipe
+                ? TranslationResult(recipe: baseRecipe, isTranslated: false)
+                : null,
             builder: (context, transSnap) {
               final transResult = transSnap.data;
               final isTranslating =
