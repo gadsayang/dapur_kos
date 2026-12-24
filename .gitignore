@@ -51,3 +51,4 @@ android/key.properties
 *.keystore
 *.p12
 .env
+*.pptx
