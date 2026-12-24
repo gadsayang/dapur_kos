@@ -2,10 +2,10 @@
 
 Aplikasi katalog resep hemat dan praktis untuk mahasiswa kos berbasis Flutter, Provider, SQLite (offline-first), TheMealDB API, dan Firebase (Auth, Cloud Firestore, Cloud Messaging).
 
-## Anggota Kelompok
-- **Gad** (NIM: `241011015`) — Tampilan (UI), navigasi, data resep API (TheMealDB & JSONPlaceholder), laporan akhir, dan video demo.
-- **[Nama Teman 1]** (NIM: `[NIM Teman 1]`) — Login & autentikasi, integrasi Firebase (Auth, Cloud Firestore, Security Rules, FCM), serta build APK/AAB release.
-- **[Nama Teman 2]** (NIM: `[NIM Teman 2]`) — Data offline (SQLite & `shared_preferences`), unit/widget test, integration test, dan profiling DevTools.
+## Anggota Kelompok (Kelas IK24-B)
+- **Gad** (`gadsayang`, NIM: `241011015`) — Tampilan (UI), navigasi, data resep API (TheMealDB & JSONPlaceholder), laporan akhir, dan video demo.
+- **Abrar Basri** (`abrar518`, NIM: `241011048`) — Login & autentikasi, integrasi Firebase (Auth, Cloud Firestore, Security Rules, FCM), serta build APK/AAB release.
+- **Razul Makkalif Rivai** (`razulmakkalif-commits`, NIM: `241011046`) — Data offline (SQLite & `shared_preferences`), unit/widget test, integration test, dan profiling DevTools.
 
 ## Fitur Utama
 - **Autentikasi & Sesi Persisten**: Login/Register email & password via Firebase Auth + `AuthGate`.

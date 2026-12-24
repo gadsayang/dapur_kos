@@ -10,11 +10,11 @@
 - **Mata Kuliah**: Praktikum Pemrograman Mobile
 - **Program Studi**: Ilmu Komputer – Konsentrasi Software Engineering
 - **Tahun Akademik**: 2026/2027
-- **Kelas**: `[Isi Kelas]`
+- **Kelas**: `IK24-B`
 - **Anggota Kelompok**:
   1. **Gad** (`241011015`) — Tampilan (UI), Navigasi, Data Resep API, Laporan Akhir, Video Demo
-  2. **[Nama Teman 1]** (`[NIM Teman 1]`) — Login & Autentikasi, Integrasi Firebase (Auth, Firestore, Rules, FCM), Build APK/AAB Release
-  3. **[Nama Teman 2]** (`[NIM Teman 2]`) — Data Offline (SQLite & `shared_preferences`), Unit/Widget Test, Integration Test, Profiling DevTools
+  2. **Abrar Basri** (`241011048`) — Login & Autentikasi, Integrasi Firebase (Auth, Firestore, Rules, FCM), Build APK/AAB Release
+  3. **Razul Makkalif Rivai** (`241011046`) — Data Offline (SQLite & `shared_preferences`), Unit/Widget Test, Integration Test, Profiling DevTools
 
 ---
 
@@ -235,6 +235,6 @@ Aplikasi **DapurKos** telah berhasil dirancang, diimplementasikan, diuji, dan di
 - **Tautan Video Demo (3–5 menit)**: `[Isi URL Video Demo]`
 - **Pembagian Kontribusi Anggota**:
   - **Gad (`241011015`)**: Perancangan UI & tema (`AppTheme`, `HomePage`, `ExplorePage`, `DetailPage`, `RecipeListPage`), integrasi TheMealDB & JSONPlaceholder (`MealApiService`), laporan akhir, dan video demo.
-  - **[Nama Teman 1] (`[NIM Teman 1]`)**: Autentikasi & halaman `LoginPage`/`RegisterPage`, `AuthGate`, integrasi Firebase (`FirebaseService`: Auth, Firestore, `firestore.rules`, FCM), dan konfigurasi build APK/AAB release.
-  - **[Nama Teman 2] (`[NIM Teman 2]`)**: Penyimpanan lokal (`LocalStorageService`: SQLite & `shared_preferences`), pola *offline-first*, `NotesPage`, unit test, widget test, integration test, dan dokumentasi temuan DevTools.
+  - **Abrar Basri (`241011048`)**: Autentikasi & halaman `LoginPage`/`RegisterPage`, `AuthGate`, integrasi Firebase (`FirebaseService`: Auth, Firestore, `firestore.rules`, FCM), dan konfigurasi build APK/AAB release.
+  - **Razul Makkalif Rivai (`241011046`)**: Penyimpanan lokal (`LocalStorageService`: SQLite & `shared_preferences`), pola *offline-first*, `NotesPage`, unit test, widget test, integration test, dan dokumentasi temuan DevTools.
 - **Pernyataan Sumber & Alat Bantu AI**: Pengembangan proyek ini menggunakan dokumentasi resmi Flutter, Firebase, TheMealDB, serta bantuan alat AI untuk asistensi penulisan kode, penyusunan struktur pengujian, dan penyusunan dokumentasi laporan; seluruh kode telah dipahami dan diuji oleh anggota kelompok.
