@@ -1,47 +1,14 @@
-import 'package:dapur_kos/core/id_labels.dart';
 import 'package:dapur_kos/models/recipe_model.dart';
 import 'package:dapur_kos/services/translation_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _FakeTranslatorBackend implements TranslatorBackend {
-  @override
-  Future<bool> areModelsDownloaded() async => true;
-
-  @override
-  Future<bool> ensureModelsDownloaded() async => true;
-
-  @override
-  Future<String> translate(String text) async => 'ID:$text';
-
-  @override
-  Future<void> close() async {}
-}
-
-class _FailingTranslatorBackend implements TranslatorBackend {
-  final bool modelsAvailable;
-
-  _FailingTranslatorBackend({this.modelsAvailable = false});
-
-  @override
-  Future<bool> areModelsDownloaded() async => modelsAvailable;
-
-  @override
-  Future<bool> ensureModelsDownloaded() async => modelsAvailable;
-
-  @override
-  Future<String> translate(String text) async {
-    throw Exception('Offline or model error');
-  }
-
-  @override
-  Future<void> close() async {}
-}
+import '../helpers/fake_services.dart';
 
 void main() {
   group('TranslationService Tests', () {
     test('returns original text when translation fails or offline', () async {
       final service = TranslationService.withBackend(
-        _FailingTranslatorBackend(modelsAvailable: true),
+        FailingTranslatorBackend(modelsAvailable: true),
       );
 
       const originalText = '2 tbsp chopped onion and 1 clove garlic';
@@ -52,7 +19,7 @@ void main() {
       expect(translated, originalText);
 
       final offlineService = TranslationService.withBackend(
-        _FailingTranslatorBackend(modelsAvailable: false),
+        FailingTranslatorBackend(modelsAvailable: false),
       );
       final recipe = Recipe(
         id: '52772',
@@ -80,7 +47,7 @@ void main() {
     });
 
     test('translates recipe name, ingredients, and uses IdLabels for category/area', () async {
-      final service = TranslationService.withBackend(_FakeTranslatorBackend());
+      final service = TranslationService.withBackend(FakeTranslatorBackend());
       final recipe = Recipe(
         id: '52772',
         name: 'Teriyaki Chicken',

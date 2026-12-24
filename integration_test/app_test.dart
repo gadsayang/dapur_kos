@@ -19,7 +19,7 @@ void main() {
       'mahasiswa@kos.id',
     );
     await tester.enterText(
-      find.widgetWithText(TextFormField, 'Password'),
+      find.widgetWithText(TextFormField, 'Kata Sandi'),
       'password123',
     );
     await tester.tap(find.text('Masuk'));
@@ -34,6 +34,6 @@ void main() {
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
     expect(find.text('Profil & Pengaturan'), findsOneWidget);
-    expect(find.text('Logout'), findsOneWidget);
+    expect(find.text('Keluar'), findsOneWidget);
   });
 }
