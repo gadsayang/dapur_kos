@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../state/auth_provider.dart';
 import '../theme/app_theme.dart';
-import 'home_page.dart';
 import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -25,61 +25,29 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void _handleLogin() {
+  Future<void> _handleLogin() async {
     if (!_formKey.currentState!.validate()) return;
+    FocusScope.of(context).unfocus();
 
-    context.read<AuthProvider>().login(
-          email: _emailController.text,
-          password: _passwordController.text,
-        );
-
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => const HomePage()),
+    final auth = context.read<AuthProvider>();
+    final success = await auth.login(
+      email: _emailController.text,
+      password: _passwordController.text,
     );
-  }
 
-  InputDecoration _inputDecoration({
-    required String label,
-    required String hint,
-    required IconData icon,
-    Widget? suffixIcon,
-  }) {
-    return InputDecoration(
-      labelText: label,
-      hintText: hint,
-      filled: true,
-      fillColor: AppColors.inputFill,
-      prefixIcon: Icon(icon, color: AppColors.textSecondary, size: 20),
-      suffixIcon: suffixIcon,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide.none,
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide.none,
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.heartRed, width: 1.2),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.heartRed, width: 1.5),
-      ),
-    );
+    if (!success && mounted && auth.errorMessage != null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(auth.errorMessage!)));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final isLoading = context.select<AuthProvider, bool>((a) => a.isLoading);
+
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.bgOf(context),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -93,37 +61,38 @@ class _LoginPageState extends State<LoginPage> {
                   children: [
                     Center(
                       child: Container(
-                        width: 80,
-                        height: 80,
+                        width: 84,
+                        height: 84,
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: AppColors.primaryLight,
-                          borderRadius: BorderRadius.circular(20),
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(22),
+                          boxShadow: AppTheme.softShadowOf(context),
                         ),
-                        child: const Icon(
-                          Icons.soup_kitchen_rounded,
-                          size: 42,
-                          color: AppColors.primary,
+                        child: Image.asset(
+                          'assets/icon/app_icon.png',
+                          fit: BoxFit.contain,
                         ),
                       ),
                     ),
                     const SizedBox(height: 18),
-                    const Text(
+                    Text(
                       'DapurKos',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.textPrimary,
+                        color: AppColors.textPrimaryOf(context),
                         letterSpacing: -0.5,
                       ),
                     ),
                     const SizedBox(height: 6),
-                    const Text(
+                    Text(
                       'Masak Hemat & Praktis Anak Kos',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 14,
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryOf(context),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -131,101 +100,93 @@ class _LoginPageState extends State<LoginPage> {
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.borderSubtle),
-                        boxShadow: AppTheme.softShadow,
+                        color: AppColors.surfaceOf(context),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: AppColors.borderOf(context)),
+                        boxShadow: AppTheme.softShadowOf(context),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const Text(
-                            'Masuk ke Akun',
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          const Text(
-                            'Lihat resep andalan dan catatan masakmu.',
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                          const SizedBox(height: 18),
                           TextFormField(
                             controller: _emailController,
                             keyboardType: TextInputType.emailAddress,
                             textInputAction: TextInputAction.next,
-                            decoration: _inputDecoration(
-                              label: 'Email',
-                              hint: 'nama@email.com',
-                              icon: Icons.email_outlined,
+                            decoration: const InputDecoration(
+                              labelText: 'Email',
+                              hintText: 'contoh@kos.id',
+                              prefixIcon: Icon(Icons.email_outlined, size: 20),
                             ),
                             validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return 'Email wajib diisi';
-                              }
-                              if (!value.contains('@')) {
+                              final text = value?.trim() ?? '';
+                              if (text.isEmpty) return 'Email wajib diisi';
+                              if (!text.contains('@')) {
                                 return 'Format email tidak valid';
                               }
                               return null;
                             },
                           ),
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 16),
                           TextFormField(
                             controller: _passwordController,
                             obscureText: _obscurePassword,
                             textInputAction: TextInputAction.done,
                             onFieldSubmitted: (_) => _handleLogin(),
-                            decoration: _inputDecoration(
-                              label: 'Password',
-                              hint: 'Minimal 6 karakter',
-                              icon: Icons.lock_outline_rounded,
+                            decoration: InputDecoration(
+                              labelText: 'Kata Sandi',
+                              hintText: 'Minimal 6 karakter',
+                              prefixIcon: const Icon(
+                                Icons.lock_outline_rounded,
+                                size: 20,
+                              ),
                               suffixIcon: IconButton(
-                                onPressed: () {
-                                  setState(() {
-                                    _obscurePassword = !_obscurePassword;
-                                  });
-                                },
+                                onPressed: () => setState(
+                                  () => _obscurePassword = !_obscurePassword,
+                                ),
                                 icon: Icon(
                                   _obscurePassword
-                                      ? Icons.visibility_outlined
-                                      : Icons.visibility_off_outlined,
-                                  color: AppColors.textMuted,
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
                                   size: 20,
                                 ),
                               ),
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'Password wajib diisi';
+                                return 'Kata sandi wajib diisi';
                               }
                               if (value.length < 6) {
-                                return 'Password minimal 6 karakter';
+                                return 'Kata sandi minimal 6 karakter';
                               }
                               return null;
                             },
                           ),
                           const SizedBox(height: 20),
                           ElevatedButton(
-                            onPressed: _handleLogin,
-                            child: const Text('Masuk'),
+                            onPressed: isLoading ? null : _handleLogin,
+                            child: isLoading
+                                ? const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.2,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : const Text('Masuk'),
                           ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 18),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    const SizedBox(height: 16),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        const Text(
-                          'Belum punya akun?',
+                        Text(
+                          'Belum punya akun? ',
                           style: TextStyle(
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                             fontSize: 13.5,
                           ),
                         ),
@@ -238,7 +199,7 @@ class _LoginPageState extends State<LoginPage> {
                               ),
                             );
                           },
-                          child: const Text('Daftar di sini'),
+                          child: const Text('Daftar Sekarang'),
                         ),
                       ],
                     ),
