@@ -127,5 +127,18 @@ void main() {
       expect(updated.area, 'Indonesian');
       expect(updated.personalNote, 'Tambah sawi');
     });
+
+    test('fromJson uses default category Umum and trims strTags items', () {
+      final json = {
+        'idMeal': '404',
+        'strMeal': 'Tahu Goreng',
+        'strTags': ' Goreng , , Cepat , ',
+      };
+
+      final recipe = Recipe.fromJson(json);
+
+      expect(recipe.category, 'Umum');
+      expect(recipe.tags, ['Goreng', 'Cepat']);
+    });
   });
 }
