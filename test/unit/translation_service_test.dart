@@ -74,5 +74,14 @@ void main() {
       expect(IdLabels.area('Indonesian'), 'Indonesia');
       expect(IdLabels.area('Mars'), 'Mars');
     });
+
+    test('IdLabels handles case-insensitive and whitespace-padded inputs', () {
+      expect(IdLabels.category('  chicken  '), 'Ayam');
+      expect(IdLabels.category('VEGAN'), 'Vegan');
+      expect(IdLabels.category('   '), '   ');
+      expect(IdLabels.area('  japanese '), 'Jepang');
+      expect(IdLabels.area('THAI'), 'Thailand');
+      expect(IdLabels.area(''), '');
+    });
   });
 }
