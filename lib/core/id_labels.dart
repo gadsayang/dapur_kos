@@ -64,6 +64,7 @@ class IdLabels {
     'Semua': 'Semua',
   };
 
+  /// Menerjemahkan label kategori dari TheMealDB ke Bahasa Indonesia.
   static String category(String raw) {
     final trimmed = raw.trim();
     if (trimmed.isEmpty) return raw;
@@ -76,6 +77,7 @@ class IdLabels {
     return raw;
   }
 
+  /// Menerjemahkan label asal masakan (area) dari TheMealDB ke Bahasa Indonesia.
   static String area(String raw) {
     final trimmed = raw.trim();
     if (trimmed.isEmpty) return raw;
