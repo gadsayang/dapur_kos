@@ -203,7 +203,9 @@ class FirebaseService {
       }
 
       // Token refresh
-      _messaging.onRegistered.listen((token) {
+      // ignore: deprecated_member_use
+      _messaging.onTokenRefresh.listen((token) {
+        debugPrint('FCM Token refreshed: $token');
         final activeUid = uid ?? _auth.currentUser?.uid;
         if (activeUid != null) {
           _saveTokenToFirestore(activeUid, token);
@@ -221,7 +223,12 @@ class FirebaseService {
 
   Future<void> saveFcmToken(String uid) async {
     try {
-      await _messaging.register();
+      // ignore: deprecated_member_use
+      final token = await _messaging.getToken();
+      if (token != null && token.isNotEmpty) {
+        debugPrint('FCM Token: $token');
+        await _saveTokenToFirestore(uid, token);
+      }
     } catch (e) {
       debugPrint('Save FCM token error: $e');
     }
